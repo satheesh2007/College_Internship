@@ -1,25 +1,23 @@
+* {
+  box-sizing: border-box;
+}
+
 :root {
-  font-family: Arial, sans-serif;
-  color: #52678c;
-  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0;
-  min-width: 320px;
   min-height: 100vh;
-  background: #fff;
-}
-
-#root {
-  min-height: 100vh;
-  background: #fff;
+  background: #070d24;
 }

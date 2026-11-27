@@ -1,116 +1,113 @@
 import { useState } from 'react'
 import './App.css'
 
+const initialUsers = [
+  ['Leanne Graham', 'Sincere@april.biz'],
+  ['Ervin Howell', 'Shanna@melissa.tv'],
+  ['Clementine Bauch', 'Nathan@yesenia.net'],
+  ['Patricia Lebsack', 'Julianne.OConner@kory.org'],
+  ['Chelsey Dietrich', 'Lucio_Hettinger@annie.ca'],
+  ['Mrs. Dennis Schulist', 'Karley_Dach@jasper.info'],
+  ['Kurtis Weissnat', 'Telly.Hoeger@billy.biz'],
+  ['Nicholas Runolfsdottir V', 'Sherwood@rosamond.me'],
+  ['Glenna Reichert', 'Chaim_McDermott@dana.io'],
+]
+
 function App() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    age: '',
-    message: '',
-  })
-  const [submitted, setSubmitted] = useState(false)
+  const [count, setCount] = useState(0)
+  const [users, setUsers] = useState(initialUsers)
+  const [formData, setFormData] = useState({ name: '', email: '' })
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setFormData((current) => ({ ...current, [name]: value }))
   }
 
+  const handleSubmit = (event) => {
+    event.preventDefault()
+
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+
+    if (!name || !email) return
+
+    setUsers((current) => [[name, email], ...current])
+    setFormData({ name: '', email: '' })
+  }
+
   return (
-    <main className="form-page">
-      <section className="form-card" aria-labelledby="form-title">
-        <div className="form-heading">
-          <span className="form-kicker">Contact details</span>
-          <h1 id="form-title">Tell us about yourself</h1>
-          <p>Fill in the form below and we will get back to you.</p>
+    <main className="app-shell">
+      <h1 className="page-title">Form</h1>
+
+      <section className="app-card">
+        <h2 className="card-title">App</h2>
+        <p className="greeting">this is my name John Doe</p>
+        <p className="student-label">Students</p>
+        <p className="student-info">i am John Doe and 20 years old</p>
+
+        <div className="action-row">
+          <button type="button" className="action-button delete-button">Delete</button>
+          <button type="button" className="action-button outline-button">Outline</button>
+          <button type="button" className="action-button secondary-button">Secondary</button>
+          <button type="button" className="action-button default-button">Default</button>
+          <button type="button" className="action-button ghost-button">Ghost</button>
         </div>
 
-        {submitted ? (
-          <div className="success-message" role="status">
-            <div className="success-icon">✓</div>
-            <h2>Thank you, {formData.name}!</h2>
-            <p>Your details have been submitted successfully.</p>
-            <button
-              type="button"
-              className="submit-button"
-              onClick={() => {
-                setFormData({ name: '', email: '', phone: '', age: '', message: '' })
-                setSubmitted(false)
-              }}
-            >
-              Submit another response
-            </button>
+        <h3 className="count-label">Count: {count}</h3>
+        <div className="counter-row">
+          <button
+            type="button"
+            className="counter-button count-button"
+            onClick={() => setCount((current) => current + 1)}
+          >
+            Count
+          </button>
+          <button
+            type="button"
+            className="counter-button reset-button"
+            onClick={() => setCount(0)}
+          >
+            Reset
+          </button>
+        </div>
+
+        <form className="user-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder="Name"
+            aria-label="Name"
+            required
+          />
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Email"
+            aria-label="Email"
+            required
+          />
+          <button type="submit">Add User</button>
+        </form>
+
+        <h2 className="users-title">Users</h2>
+        <div className="users-table">
+          <div className="users-head">
+            <span>Name</span>
+            <span>Email</span>
           </div>
-        ) : (
-          <form onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}>
-            <div className="field-row">
-              <label className="field">
-                <span>Full name</span>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your name"
-                  required
-                />
-              </label>
-
-              <label className="field">
-                <span>Email address</span>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="name@example.com"
-                  required
-                />
-              </label>
-            </div>
-
-            <div className="field-row">
-              <label className="field">
-                <span>Phone number</span>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+1 555 000 0000"
-                />
-              </label>
-
-              <label className="field">
-                <span>Age</span>
-                <input
-                  type="number"
-                  name="age"
-                  value={formData.age}
-                  onChange={handleChange}
-                  placeholder="Your age"
-                  min="1"
-                  max="120"
-                />
-              </label>
-            </div>
-
-            <label className="field">
-              <span>Message</span>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Write a short message..."
-                rows="5"
-              />
-            </label>
-
-            <button type="submit" className="submit-button">
-              Submit details
-            </button>
-          </form>
-        )}
+          <div className="users-body">
+            {users.map(([name, email]) => (
+              <div className="user-row" key={`${name}-${email}`}>
+                <span>{name}</span>
+                <span>{email}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   )

@@ -1,5 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700&display=swap');
 
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 18px 52px 30px;
+  background: #070d24;
+  color: #f5f7ff;
+}
+
+.page-title {
+  margin: 0 0 18px;
+  text-align: left;
+  font-size: 38px;
+  line-height: 1;
+}
+
 .form-page {
   min-height: 100vh;
   display: grid;
@@ -159,6 +177,212 @@ form {
   justify-self: center;
 }
 
+.app-card {
+  width: 100%;
+  min-height: 670px;
+  padding: 14px 12px 24px;
+  border: 1px solid #dce1ef;
+  border-radius: 7px;
+  background: #080d25;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.32);
+  text-align: center;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  color: #a9c0ee;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.greeting {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.student-label {
+  margin: 0 0 3px;
+  color: #b0c1df;
+  font-size: 20px;
+}
+
+.student-info {
+  margin: 0 0 21px;
+  color: #aebbd1;
+  font-size: 19px;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 11px;
+  width: 92%;
+  max-width: 1040px;
+  margin: 0 auto 35px;
+}
+
+.action-button,
+.counter-button {
+  height: 73px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-button {
+  background: #d93c38;
+  color: white;
+}
+
+.outline-button {
+  border: 1px solid #1f335a;
+  background: transparent;
+  color: #5368e8;
+}
+
+.secondary-button {
+  background: #edf1f5;
+  color: #1d1d21;
+}
+
+.default-button {
+  background: #2f80ed;
+  color: white;
+}
+
+.ghost-button {
+  background: transparent;
+  color: #8564d9;
+}
+
+.count-label {
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: 24px;
+}
+
+.counter-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 42px;
+}
+
+.counter-button {
+  width: 205px;
+  height: 66px;
+  border-radius: 8px;
+  font-size: 19px;
+}
+
+.count-button {
+  background: #2f80ed;
+  color: white;
+}
+
+.reset-button {
+  border: 1px solid #e1e1e1;
+  background: #f3f4f6;
+  color: #151a25;
+}
+
+.user-form {
+  width: min(720px, 94%);
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 10px;
+  margin: -24px auto 26px;
+}
+
+.user-form input {
+  min-width: 0;
+  height: 48px;
+  border: 1px solid #4a5570;
+  border-radius: 7px;
+  padding: 0 14px;
+  background: #101735;
+  color: #fff;
+  font: inherit;
+  outline: none;
+}
+
+.user-form input::placeholder {
+  color: #929daf;
+}
+
+.user-form input:focus {
+  border-color: #5e86ef;
+}
+
+.user-form button {
+  min-width: 115px;
+  border: 0;
+  border-radius: 7px;
+  background: #2f80ed;
+  color: #fff;
+  font: 700 15px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.users-title {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 24px;
+}
+
+.users-table {
+  width: 94%;
+  max-width: 1120px;
+  height: 264px;
+  margin: 0 auto;
+  overflow: auto;
+  border: 1px solid #4a4f63;
+  border-radius: 8px;
+  background: #080d26;
+  text-align: left;
+}
+
+.users-head,
+.user-row {
+  display: grid;
+  grid-template-columns: 50% 50%;
+}
+
+.users-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 58px;
+  align-items: center;
+  border-bottom: 1px solid #34384b;
+  background: #080d26;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.users-head span,
+.user-row span {
+  padding: 0 18px;
+}
+
+.user-row {
+  min-height: 58px;
+  align-items: center;
+  border-bottom: 1px solid #34384b;
+  color: #99a9c5;
+  font-size: 19px;
+}
+
+.user-row:last-child {
+  border-bottom: 0;
+}
+
 @media (max-width: 620px) {
   .form-page {
     padding: 20px 12px;
@@ -175,5 +399,41 @@ form {
 
   .submit-button {
     width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .action-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .greeting {
+    font-size: 28px;
+  }
+
+  .user-form {
+    grid-template-columns: 1fr;
+  }
+
+  .user-form button {
+    height: 48px;
+  }
+
+  .users-table {
+    width: 100%;
+  }
+
+  .users-head span,
+  .user-row span {
+    padding: 0 8px;
+  }
+
+  .user-row,
+  .users-head {
+    grid-template-columns: 46% 54%;
   }
 }
