@@ -2,22 +2,32 @@
   box-sizing: border-box;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 :root {
+  font-family: 'DM Sans', sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
 }
 
-html,
-body,
-#root {
+html {
   min-width: 320px;
-  min-height: 100%;
-  margin: 0;
+  scroll-behavior: smooth;
 }
 
 body {
+  min-width: 320px;
   min-height: 100vh;
-  background: #070d24;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
 }
